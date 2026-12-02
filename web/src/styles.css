@@ -1,0 +1,338 @@
+@import './styles/tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(60% 60% at 25% 100%, #bfe3c8 0, transparent 100%),
+    radial-gradient(40% 70% at 0 60%, var(--bg-strong) 0, transparent 100%),
+    radial-gradient(50% 40% at 60% 0, #f5fbf6 0, transparent 100%), var(--bg);
+  background-attachment: fixed;
+  font:
+    400 var(--text) / 1.5 Inter,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+}
+h1 {
+  margin: 0;
+  font-size: var(--title);
+  line-height: 1.25;
+}
+h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+p {
+  margin: 0;
+  max-width: 80ch;
+}
+a {
+  color: var(--brand);
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+.panel {
+  background: rgb(255 255 255 / 68%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 95%);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgb(20 60 50 / 6%),
+    0 6px 20px rgb(20 60 50 / 7%);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .panel {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* tables */
+.scroll {
+  /* Keeps hidden texts of the table inside, so that they do not widen the page. */
+  position: relative;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.table th,
+.table td {
+  padding: 5px 10px;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  vertical-align: top;
+}
+.table thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.table tbody tr:hover {
+  background: rgb(205 235 214 / 35%);
+}
+.tag {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--info-bg);
+  color: var(--ink);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+.tag.good {
+  background: var(--done-bg);
+  color: var(--done);
+}
+.tag.warn {
+  background: var(--ai-bg);
+  color: var(--ai);
+}
+.tag.bad {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  align-items: end;
+  gap: 6px 10px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.narrow {
+  max-width: 420px;
+}
+dl.facts {
+  display: grid;
+  grid-template-columns: fit-content(70%) minmax(50px, 1fr);
+  gap: 2px 14px;
+  margin: 0;
+}
+dl.facts dt {
+  color: var(--muted);
+}
+dl.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+.flow li {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.flow li[aria-current='step'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 600;
+}
+
+/* forms and buttons */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.between {
+  justify-content: space-between;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: var(--text-small);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 3px 12px;
+  border: 1px solid #afc6b7;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #eaf5ed;
+}
+.btn.primary {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.btn.primary:hover {
+  background: var(--brand-strong);
+}
+.btn.link {
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+}
+.btn[aria-disabled='true'] {
+  opacity: 0.75;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.field label,
+legend {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 3px 8px;
+  border: 1px solid var(--control);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.field input.visually-hidden {
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+[aria-invalid='true'] {
+  border: 2px solid var(--danger) !important;
+}
+.error {
+  color: var(--danger);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: max(28px, var(--control-height));
+}
+.pick input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.note {
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.note.good {
+  background: var(--done-bg);
+  color: var(--done);
+}
+.note.bad {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.note.bad a {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--danger);
+}
+.note ul {
+  margin: 0;
+  padding-left: 18px;
+}
+/* Ready for screen readers, but without a gap while there is nothing to say. */
+p[role='status']:empty {
+  position: absolute;
+}
+[hidden] {
+  display: none !important;
+}
+
+@media print {
+  vms-icon-menu,
+  .top,
+  .btn,
+  form,
+  .ai,
+  .skip {
+    display: none !important;
+  }
+  body {
+    background: none;
+  }
+}

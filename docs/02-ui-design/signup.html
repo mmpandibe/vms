@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account | VMS</title>
+<link rel="stylesheet" href="vms.css?v=11">
+</head>
+<body >
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1" class="split2">
+<section class="hero"><svg class="deco" aria-hidden="true" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><circle cx="520" cy="90" r="170" class="r"/><circle cx="520" cy="90" r="110" class="r"/><circle cx="60" cy="720" r="210" class="r"/><circle cx="60" cy="720" r="140" class="r"/><path class="dots" d="M420 600h.1M450 600h.1M480 600h.1M510 600h.1M540 600h.1M420 630h.1M450 630h.1M480 630h.1M510 630h.1M540 630h.1M420 660h.1M450 660h.1M480 660h.1M510 660h.1M540 660h.1"/></svg><div class="brand"><span class="logo" aria-hidden="true">V</span>VMS</div>
+<div class="heroin"><h2 class="h">Four short steps to join</h2><p class="lead">You can save and come back at any point after the first step.</p>
+<ol class="tl"><li class="now"><b>Create your account</b><br>Confirm your email with a code.</li><li><b>Add a resume, if you like</b><br>We suggest answers for your form.</li><li><b>Check every detail</b><br>Accept, change or clear each suggestion.</li><li><b>Submit</b><br>HR (Human Resources) reviews your application.</li></ol>
+<div class="keep"><h3>Good to have ready</h3><ul><li>Your resume or company profile, PDF or Word</li><li>PAN (Permanent Account Number), if you are in India</li><li>The services and software you work with</li></ul></div></div>
+<ul class="trust"><li>Aadhaar and gender are optional</li><li>You can ask to see or delete your data</li></ul></section>
+<div class="formside"><div class="authform stackv"><div class="row between"><ol class="flow" aria-label="Registration steps"><li aria-current='step'>1. Account</li><li>2. Resume</li><li>3. Review</li><li>4. Submit</li></ol><a class="btn" href="index.html">Back to sign in</a></div><div><h1>Create a vendor account</h1><p class="muted">For freelancers and vendor companies.</p></div><form id="s1" class="glass card"><p class="small">All fields are required unless marked optional.</p>
+<fieldset><legend>Are you a company or an individual?</legend><div class="row" style="gap:4px 20px"><label class="pick"><input type="radio" name="kind" id="k-in" checked>Individual or freelancer</label><label class="pick"><input type="radio" name="kind" id="k-co">Company</label></div></fieldset>
+<div id="company" hidden><div class="f"><label for="co">Company name</label><input id="co" type="text" autocomplete="organization"></div></div>
+<div class="f"><label for="email">Email (your username)</label><input id="email" type="email" autocomplete="email" aria-describedby="email-e"><span id="email-e" class="err" role="alert"></span></div>
+<div class="f"><label for="npw">Password</label><input id="npw" type="password" aria-describedby="npw-h" autocomplete="new-password"><span class="small muted" id="npw-h">At least 12 characters. A few unrelated words work well.</span></div>
+<div class="f"><label for="ctry" id="ctry-l">Country of residence</label><select id="ctry" autocomplete="country-name"><option>Choose a country</option><option>India</option><option>United Kingdom</option><option>United States</option></select></div>
+<h2>Your data, in short</h2><p>We use your details to assess and work with you. We record your IP address and the time you accept. You can ask to see, correct or delete your data later.</p>
+<label class="pick"><input type="checkbox">I have read the security policy and the privacy notice.</label>
+<div><button type="button" id="send" class="btn p">Send verification code</button></div></form><form id="s2" class="glass card" hidden><p id="sent" class="ok" role="status"></p><div class="f"><label for="otp">Verification code</label><input id="otp" type="text" aria-describedby="otp-h" inputmode="numeric" autocomplete="one-time-code"><span class="small muted" id="otp-h">You can paste the code.</span></div><div><a class="btn p" href="resume.html">Confirm and continue</a></div></form></div></div></main>
+<script src="vms.js?v=11"></script>
+</body>
+</html>

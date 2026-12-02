@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR application queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#083E49}a:hover{color:#14202B}
+:focus-visible{outline:3px solid #083E49;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.glass{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@media (prefers-contrast:more){.glass{background:#FFFFFF !important;border-color:#14202B !important}}
+p,li,dd{max-width:75ch}
+input,select,textarea{max-width:100%}
+#main{scroll-margin-top:16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:#FFFFFF;padding:12px 20px}
+@media (max-width:720px){.stack{min-width:0 !important}.stack thead{position:absolute;left:-9999px}.stack tr{display:block;padding:12px 0}.stack td,.stack th{display:block;padding:4px 16px !important}.stack td::before{content:attr(data-label) ": ";font-weight:700}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#FFFFFF !important}}
+button{transition:filter 150ms ease-out}button:hover{filter:brightness(.93)}button:active{filter:brightness(.86)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: radial-gradient(60% 40% at 12% 8%, #A9DEE4 0%, rgba(169,222,228,0) 100%), radial-gradient(55% 45% at 88% 20%, #BDD2F9 0%, rgba(189,210,249,0) 100%), radial-gradient(60% 45% at 30% 85%, #DACBF5 0%, rgba(218,203,245,0) 100%), #DCEBF2; color: #14202B; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.0625rem; line-height: 1.5">
+<a href="#main" class="skip">Skip to main content</a>
+<dc-import name="TopNav" area="staff" current="Vendors" who="HR Team" hint-size="100%,80px"></dc-import>
+<main id="main" tabindex="-1" style="max-width: 1440px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2">Vendor applications</h1>
+<p style="margin: 0">HR means Human Resources. BU means business unit.</p>
+<div role="group" aria-label="Filter by stage" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="min-height: 48px; padding: 8px 20px; border: 2px solid #083E49; border-radius: 8px; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; font-weight: 700; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+<p role="status" style="margin: 0">{{ count }}</p>
+<div class="glass" tabindex="0" role="region" aria-label="Applications table" style="overflow-x: auto; background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10)">
+<table class="stack" role="table" style="width: 100%; min-width: 860px; border-collapse: collapse; text-align: left">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="padding: 14px 18px">Applicant</th><th role="columnheader" scope="col" style="padding: 14px 18px">Type</th><th role="columnheader" scope="col" style="padding: 14px 18px">Services</th><th role="columnheader" scope="col" style="padding: 14px 18px">Registered</th><th role="columnheader" scope="col" style="padding: 14px 18px">Stage</th><th role="columnheader" scope="col" style="padding: 14px 18px">Action</th></tr></thead>
+<tbody role="rowgroup">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<tr role="row" style="border-top: 1px solid #9AA9B5"><th role="rowheader" scope="row" style="padding: 12px 18px; font-weight: 700">{{ r.name }}</th><td role="cell" data-label="Type" style="padding: 12px 18px">{{ r.type }}</td><td role="cell" data-label="Services" style="padding: 12px 18px">{{ r.srv }}</td><td role="cell" data-label="Registered" style="padding: 12px 18px">{{ r.date }}</td><td role="cell" data-label="Stage" style="padding: 12px 18px">{{ r.stage }}<br><span style="color: {{ r.noteColor }}">{{ r.note }}</span></td><td role="cell" data-label="Action" style="padding: 12px 18px"><a href="BuReview.dc.html" style="display: inline-block; min-height: 48px; box-sizing: border-box; padding: 11px 4px">Review {{ r.name }}</a></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<button type="button" style="min-height: 48px; padding: 10px 22px; border: 2px solid #455360; border-radius: 8px; background: #FFFFFF; color: #14202B; font: inherit; cursor: pointer">Export list to Excel</button>
+<span style="color: #24323E">Emails are masked in the file, and each export is logged.</span>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tab: 'All' }; }
+renderVals() {
+const all = [
+['Asha Raman', 'Individual, India', 'Copyediting', '30-Nov-2026', 'New', 'Waiting for HR'],
+['Daniel Okoro', 'Individual, foreign', 'Indexing', '29-Nov-2026', 'New', 'Waiting for HR'],
+['Northline Pages Ltd', 'Company', 'Alt-text writing', '26-Nov-2026', 'New', 'Overdue: 2 working days'],
+['Mei Tanaka', 'Individual, foreign', 'XML conversion', '25-Nov-2026', 'BU Review', 'Sent to BU Head'],
+['Ravi Menon', 'Individual, India', 'Proofreading', '20-Nov-2026', 'Evaluation Queue', 'Assessment submitted']
+];
+const tab = this.state.tab;
+const rows = all.filter((r) => tab === 'All' || r[4] === tab).map(([name, type, srv, date, stage, note]) => ({ name, type, srv, date, stage, note, noteColor: note.startsWith('Overdue') ? '#6E0F19' : '#24323E' }));
+return { rows, count: rows.length + ' applications shown', tabs: ['All', 'New', 'BU Review', 'Evaluation Queue'].map((label) => ({ label, on: tab === label, bg: tab === label ? '#083E49' : '#FFFFFF', fg: tab === label ? '#FFFFFF' : '#083E49', pick: () => this.setState({ tab: label }) })) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to VMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#083E49}a:hover{color:#14202B}
+:focus-visible{outline:3px solid #083E49;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.glass{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@media (prefers-contrast:more){.glass{background:#FFFFFF !important;border-color:#14202B !important}}
+p,li,dd{max-width:75ch}
+input,select,textarea{max-width:100%}
+#main{scroll-margin-top:16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:#FFFFFF;padding:12px 20px}
+@media (max-width:720px){.stack{min-width:0 !important}.stack thead{position:absolute;left:-9999px}.stack tr{display:block;padding:12px 0}.stack td,.stack th{display:block;padding:4px 16px !important}.stack td::before{content:attr(data-label) ": ";font-weight:700}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#FFFFFF !important}}
+button{transition:filter 150ms ease-out}button:hover{filter:brightness(.93)}button:active{filter:brightness(.86)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: radial-gradient(60% 40% at 12% 8%, #A9DEE4 0%, rgba(169,222,228,0) 100%), radial-gradient(55% 45% at 88% 20%, #BDD2F9 0%, rgba(189,210,249,0) 100%), radial-gradient(60% 45% at 30% 85%, #DACBF5 0%, rgba(218,203,245,0) 100%), #DCEBF2; color: #14202B; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.0625rem; line-height: 1.5; display: flex; flex-direction: column">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.9); box-shadow: 0 4px 24px rgba(20,32,43,0.12); padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<strong style="font-size: 1.5rem">VMS</strong>
+<span>Vendor Management System</span>
+</header>
+<main id="main" tabindex="-1" style="flex-grow: 1; display: flex; flex-wrap: wrap; gap: 64px; max-width: 1440px; width: 100%; margin: 0 auto; padding: clamp(24px, 6vw, 72px) clamp(16px, 4vw, 48px); box-sizing: border-box; align-items: flex-start">
+<div style="flex: 1 1 min(100%, 400px); display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.15">Sign in to your work</h1>
+<p style="margin: 0; font-size: 1.1875rem; max-width: 46ch">Freelancers and vendor companies register, complete assignments and send invoices here. Staff review, allocate and pay.</p>
+<h2 style="margin: 24px 0 0; font-size: 1.375rem">New here?</h2>
+<p style="margin: 0; max-width: 46ch">Create an account with your email. You can upload a resume so we can fill in the registration form for you to check.</p>
+<a href="SignUp.dc.html" style="align-self: flex-start; min-height: 48px; box-sizing: border-box; padding: 11px 24px; border: 2px solid #083E49; border-radius: 8px; background: #FFFFFF; color: #083E49; font-weight: 700; text-decoration: none">Create a vendor account</a>
+</div>
+<form class="glass" style="flex: 1 1 min(100%, 380px); background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10); padding: clamp(16px, 2.5vw, 28px); display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<h2 style="margin: 0; font-size: 1.5rem">Sign in</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="email" style="font-weight: 700">Email</label>
+<input id="email" type="email" autocomplete="username" style="min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit; color: #14202B; background: #FFFFFF">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="pw" style="font-weight: 700">Password</label>
+<input id="pw" type="{{ pwType }}" autocomplete="current-password" aria-describedby="pwh" style="min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit; color: #14202B; background: #FFFFFF">
+<span id="pwh" style="color: #24323E">You can paste it or use a password manager.</span>
+<label style="display: flex; gap: 14px; align-items: center; min-height: 48px"><input type="checkbox" checked="{{ shown }}" onChange="{{ toggle }}" style="width: 24px; height: 24px; accent-color: #083E49"><span>Show password</span></label>
+</div>
+<a href="VendorHome.dc.html" style="min-height: 48px; box-sizing: border-box; padding: 12px 24px; border-radius: 8px; background: #083E49; color: #FFFFFF; font-weight: 700; text-decoration: none; text-align: center">Sign in as a vendor</a>
+<a href="Applications.dc.html" style="min-height: 48px; box-sizing: border-box; padding: 11px 24px; border: 2px solid #083E49; border-radius: 8px; color: #083E49; font-weight: 700; text-decoration: none; text-align: center">Sign in as staff</a>
+<button type="button" style="min-height: 48px; border: 0; background: none; color: #083E49; font: inherit; text-decoration: underline; cursor: pointer">Reset my password</button>
+<p style="margin: 0; color: #24323E">Staff accounts also confirm with a passkey or a one-time code. Nothing here asks you to solve a puzzle.</p>
+</form>
+</main>
+<footer class="glass" style="padding: 20px 32px; border-top: 1px solid rgba(255,255,255,0.9); background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); display: flex; flex-wrap: wrap; gap: 24px">
+<span>Privacy notice</span><span>Accessibility statement</span><span>Get help signing in</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { shown: false }; }
+renderVals() { return { shown: this.state.shown, pwType: this.state.shown ? 'text' : 'password', toggle: () => this.setState({ shown: !this.state.shown }) }; }
+}
+</script>
+</body>
+</html>

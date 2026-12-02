@@ -1,0 +1,48 @@
+<header class="panel side" id="side">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">V</span><span class="name">VMS</span>
+    <button
+      type="button"
+      class="item toggle"
+      aria-controls="side"
+      [attr.aria-expanded]="menu.expanded()"
+      (click)="menu.toggle()"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4zM9 4v16" />
+        <path [attr.d]="menu.expanded() ? 'M16 9l-3 3 3 3' : 'M13 9l3 3-3 3'" />
+      </svg>
+      <span class="label">{{ menu.expanded() ? 'Collapse menu' : 'Expand menu' }}</span>
+    </button>
+  </div>
+  <nav aria-label="Main">
+    @for (group of groups(); track group.label) {
+      <h2 [id]="'menu-' + group.label">{{ group.label }}</h2>
+      <ul [attr.aria-labelledby]="'menu-' + group.label">
+        @for (item of group.items; track item.label) {
+          <li>
+            @if (item.path) {
+              <a
+                class="item"
+                [routerLink]="item.path"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="item.icon" /></svg>
+                <span class="label">{{ item.label }}</span>
+              </a>
+            } @else {
+              <span class="item off">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="item.icon" /></svg>
+                <span class="label"
+                  >{{ item.label }}<span class="visually-hidden"> (not built yet)</span></span
+                >
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </nav>
+</header>

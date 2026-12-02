@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a vendor account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#083E49}a:hover{color:#14202B}
+:focus-visible{outline:3px solid #083E49;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.glass{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@media (prefers-contrast:more){.glass{background:#FFFFFF !important;border-color:#14202B !important}}
+p,li,dd{max-width:75ch}
+input,select,textarea{max-width:100%}
+#main{scroll-margin-top:16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:#FFFFFF;padding:12px 20px}
+@media (max-width:720px){.stack{min-width:0 !important}.stack thead{position:absolute;left:-9999px}.stack tr{display:block;padding:12px 0}.stack td,.stack th{display:block;padding:4px 16px !important}.stack td::before{content:attr(data-label) ": ";font-weight:700}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#FFFFFF !important}}
+button{transition:filter 150ms ease-out}button:hover{filter:brightness(.93)}button:active{filter:brightness(.86)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: radial-gradient(60% 40% at 12% 8%, #A9DEE4 0%, rgba(169,222,228,0) 100%), radial-gradient(55% 45% at 88% 20%, #BDD2F9 0%, rgba(189,210,249,0) 100%), radial-gradient(60% 45% at 30% 85%, #DACBF5 0%, rgba(218,203,245,0) 100%), #DCEBF2; color: #14202B; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.0625rem; line-height: 1.5">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.9); box-shadow: 0 4px 24px rgba(20,32,43,0.12); padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<strong style="font-size: 1.5rem">VMS</strong>
+<a href="Main.dc.html" style="min-height: 48px; box-sizing: border-box; padding: 11px 8px">Back to sign in</a>
+</header>
+<main id="main" tabindex="-1" style="max-width: 720px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #24323E">Step 1 of 4: Account</p>
+<h1 style="margin: 0; font-size: clamp(1.75rem, 4vw, 2.375rem); line-height: 1.2">{{ heading }}</h1>
+</div>
+<sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0">All fields are required unless marked optional.</p>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="font-weight: 700; padding: 0 0 8px">Are you a company or an individual?</legend>
+<label style="display: flex; gap: 14px; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border: 2px solid #455360; border-radius: 8px; background: #FFFFFF"><input type="radio" name="kind" checked="{{ ind }}" onChange="{{ pickInd }}" style="width: 24px; height: 24px; accent-color: #083E49"><span>Individual or freelancer</span></label>
+<label style="display: flex; gap: 14px; align-items: center; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border: 2px solid #455360; border-radius: 8px; background: #FFFFFF"><input type="radio" name="kind" checked="{{ com }}" onChange="{{ pickCom }}" style="width: 24px; height: 24px; accent-color: #083E49"><span>Company</span></label>
+</fieldset>
+<sc-if value="{{ com }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="co" style="font-weight: 700">Company name</label>
+<input id="co" type="text" autocomplete="organization" style="min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit">
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="su-email" style="font-weight: 700">Email</label>
+<span id="eh" style="color: #24323E">This will be your username. We will send a code to it.</span>
+<input id="su-email" type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" aria-describedby="eh ee" aria-invalid="{{ bad }}" style="min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 2px solid {{ emailLine }}; border-radius: 8px; font: inherit">
+<span id="ee" role="alert" style="color: #6E0F19; font-weight: 700">{{ emailError }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="su-pw" style="font-weight: 700">Password</label>
+<span id="ph" style="color: #24323E">At least 12 characters. A few unrelated words work well.</span>
+<input id="su-pw" type="password" autocomplete="new-password" aria-describedby="ph" style="min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ctry" style="font-weight: 700">{{ countryLabel }}</label>
+<select id="ctry" autocomplete="country-name" style="min-height: 48px; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit; background: #FFFFFF; color: #14202B"><option>Choose a country</option><option>India</option><option>United Kingdom</option><option>United States</option></select>
+</div>
+<section class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10); padding: clamp(16px, 2.5vw, 28px); display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 1.375rem">Your data, in short</h2>
+<p style="margin: 0">We use your details to assess and work with you. We record your IP address and the time you accept. You can ask to see, correct or delete your data later.</p>
+<label style="display: flex; gap: 14px; align-items: flex-start; min-height: 48px"><input type="checkbox" style="width: 24px; height: 24px; flex-shrink: 0; accent-color: #083E49"><span>I have read the security policy and the privacy notice.</span></label>
+</section>
+<button type="button" onClick="{{ send }}" style="align-self: flex-start; min-height: 48px; padding: 12px 28px; border: 0; border-radius: 8px; background: #083E49; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Send verification code</button>
+</div>
+</sc-if>
+<sc-if value="{{ code }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p role="status" style="margin: 0; padding: 14px 16px; background: #E1F3E9; color: #0F4F32; border-radius: 8px">If {{ email }} can be used, a code is on its way.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="otp" style="font-weight: 700">Verification code</label>
+<span id="oh" style="color: #24323E">You can paste the code.</span>
+<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="oh" style="min-height: 48px; max-width: 280px; box-sizing: border-box; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit">
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="Resume.dc.html" style="min-height: 48px; box-sizing: border-box; padding: 12px 28px; border-radius: 8px; background: #083E49; color: #FFFFFF; font-weight: 700; text-decoration: none">Confirm and continue</a>
+<button type="button" onClick="{{ back }}" style="min-height: 48px; padding: 10px 20px; border: 2px solid #455360; border-radius: 8px; background: #FFFFFF; color: #14202B; font: inherit; cursor: pointer">Change email</button>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1120}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { kind: 'ind', email: '', bad: false, step: 'form' }; }
+renderVals() {
+const s = this.state, ind = s.kind === 'ind';
+return { ind, com: !ind, form: s.step === 'form', code: s.step === 'code', heading: s.step === 'form' ? 'Create a vendor account' : 'Check your email', email: s.email, bad: s.bad, emailLine: s.bad ? '#6E0F19' : '#455360', emailError: s.bad ? 'Enter an email address like name@example.com' : '', countryLabel: ind ? 'Country of residence' : 'Country of registration', setEmail: (e) => this.setState({ email: e.target.value, bad: false }), send: () => /^\S+@\S+\.\S+$/.test(s.email) ? this.setState({ step: 'code' }) : this.setState({ bad: true }), back: () => this.setState({ step: 'form' }), pickInd: () => this.setState({ kind: 'ind' }), pickCom: () => this.setState({ kind: 'com' }) };
+}
+}
+</script>
+</body>
+</html>

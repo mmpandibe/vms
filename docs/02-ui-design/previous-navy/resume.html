@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload resume | VMS</title>
+<link rel="stylesheet" href="vms.css">
+</head>
+<body data-area="vendor" data-current="Registration" data-who="Asha Raman" data-crumb='Registration / Resume'>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1"><ol class="flow" aria-label="Registration steps"><li>1. Account</li><li aria-current='step'>2. Resume</li><li>3. Review</li><li>4. Submit</li></ol><h1>Start with your resume (optional)</h1>
+<p>We can read it and suggest answers for your registration form. You check every answer before anything is sent.</p>
+<div class="cols"><section class="a glass card"><h2>Choose a file</h2><p class="small muted">PDF or Word, up to 10 MB. We scan it for viruses first.</p>
+<div id="pick"><button type="button" id="choose" class="btn p">Choose resume file</button></div>
+<div id="chosen" class="stackv" hidden><p class="ok" role="status"><b>resume-sample.pdf</b> is ready. The virus scan passed.</p>
+<div id="read-w" class="stackv"><label class="pick"><input type="checkbox">I understand an AI service will read this resume.</label>
+<div class="row"><button type="button" id="read" class="btn p">Read my resume and fill the form</button><button type="button" id="remove" class="btn">Remove file</button></div></div>
+<div id="reading" class="stackv" role="status" hidden><p><b>Reading your resume.</b></p><progress aria-label="Reading your resume"></progress><div><button type="button" id="stop" class="btn">Stop reading</button></div></div>
+<div id="finished" class="stackv" role="status" hidden><p><b>Finished.</b> Eight suggestions are ready to check.</p><div><a class="btn p" href="review.html">Check the suggestions</a></div></div></div></section>
+<aside class="b glass card"><h2>How artificial intelligence (AI) is used</h2><ul><li>It only suggests answers. It does not decide whether you are accepted.</li><li>ID, tax and bank numbers we detect are removed before it reads the text. Please leave them out where you can.</li><li>You type your PAN (tax number) and bank details yourself.</li><li>Skipping this step does not affect your application.</li></ul><div><a class="btn" href="review.html">Fill the form myself</a></div></aside></div></main>
+<script src="vms.js"></script>
+</body>
+</html>

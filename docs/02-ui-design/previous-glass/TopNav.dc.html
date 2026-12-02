@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.9); box-shadow: 0 4px 24px rgba(20,32,43,0.12); padding: 12px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.0625rem; line-height: 1.4; color: #14202B">
+<strong style="font-size: 1.5rem">VMS</strong>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 min(100%, 400px)">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="5">
+<sc-if value="{{ it.linked }}" hint-placeholder-val="{{ true }}">
+<a href="{{ it.href }}" aria-current="{{ it.cur }}" style="min-height: 48px; box-sizing: border-box; padding: 11px 14px; color: #14202B; text-decoration: none; border-bottom: 4px solid {{ it.line }}; font-weight: {{ it.weight }}">{{ it.label }}</a>
+</sc-if>
+<sc-if value="{{ it.plain }}" hint-placeholder-val="{{ false }}">
+<span style="min-height: 48px; box-sizing: border-box; padding: 11px 14px; color: #24323E">{{ it.label }}</span>
+</sc-if>
+</sc-for>
+</nav>
+<span style="padding: 6px 12px; border-radius: 6px; background: #E6EBEF; color: #14202B">Sample data</span>
+<span>{{ who }}</span>
+<a href="Main.dc.html" style="min-height: 48px; box-sizing: border-box; padding: 11px 8px; color: #083E49">Sign out</a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"area":{"editor":"enum","options":["vendor","staff"],"default":"staff"},"current":{"editor":"text","default":"Vendors"},"who":{"editor":"text","default":"HR Team"},"$preview":{"width":1280,"height":100}}'>
+class Component extends DCLogic {
+renderVals() {
+const area = this.props.area ?? 'staff', cur = this.props.current ?? 'Vendors';
+const sets = {
+vendor: [['Home','VendorHome.dc.html'],['Registration','Review.dc.html'],['Work',''],['Invoices',''],['Help and privacy','']],
+staff: [['Vendors','Applications.dc.html'],['Work','Allocation.dc.html'],['Performance','Performance.dc.html'],['Invoices',''],['Help','']]
+};
+return { who: this.props.who ?? 'HR Team', items: (sets[area] || sets.staff).map(([label, href]) => ({ label, href, linked: !!href, plain: !href, cur: label === cur ? 'page' : undefined, line: label === cur ? '#083E49' : 'rgba(255,255,255,0)', weight: label === cur ? 700 : 400 })) };
+}
+}
+</script>
+</body>
+</html>

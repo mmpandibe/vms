@@ -1,0 +1,143 @@
+<vms-auth-frame>
+  <div hero>
+    <h2>Four short steps to join</h2>
+    <p class="lead">You can save and come back at any point after the first step.</p>
+    <ol>
+      <li><strong>Create your account.</strong> Confirm your email with a code.</li>
+      <li><strong>Add a resume, if you like.</strong> We suggest answers for your form.</li>
+      <li><strong>Check every detail.</strong> Accept, change or clear each suggestion.</li>
+      <li><strong>Submit.</strong> HR (Human Resources) reviews your application.</li>
+    </ol>
+  </div>
+  @switch (step()) {
+    @case ('form') {
+      <form class="panel auth" (submit)="submit($event)" novalidate>
+        <div class="row between">
+          <span class="small muted">Step 1 of 4</span
+          ><a class="btn" routerLink="/sign-in">Back to sign in</a>
+        </div>
+        <h1>Create a vendor account</h1>
+        <p class="small">All fields are required.</p>
+        <vms-error-summary [errors]="summary()" [message]="problem()" />
+        <fieldset>
+          <legend>Are you a company or an individual?</legend>
+          <div class="row">
+            <label class="pick"
+              ><input
+                id="kind"
+                type="radio"
+                name="kind"
+                [checked]="kind() === 'individual'"
+                (change)="kind.set('individual')"
+              />Individual or freelancer</label
+            >
+            <label class="pick"
+              ><input
+                type="radio"
+                name="kind"
+                [checked]="kind() === 'company'"
+                (change)="kind.set('company')"
+              />Company</label
+            >
+          </div>
+        </fieldset>
+        @if (kind() === 'company') {
+          <vms-text-field
+            fieldId="companyName"
+            label="Company name"
+            autocomplete="organization"
+            [control]="companyName"
+            [error]="errors()['companyName'] ?? ''"
+          />
+        }
+        <vms-text-field
+          fieldId="email"
+          label="Email (your username)"
+          type="email"
+          autocomplete="email"
+          hint="We will send a code to it."
+          [control]="email"
+          [error]="errors()['email'] ?? ''"
+        />
+        <vms-text-field
+          fieldId="password"
+          label="Password"
+          type="password"
+          autocomplete="new-password"
+          hint="At least 12 characters. A few unrelated words work well."
+          [control]="password"
+          [error]="errors()['password'] ?? ''"
+        />
+        <div class="field">
+          <label for="country">{{
+            kind() === 'company' ? 'Country of registration' : 'Country of residence'
+          }}</label>
+          <select
+            id="country"
+            autocomplete="country"
+            [formControl]="country"
+            aria-required="true"
+            aria-describedby="country-error"
+            [attr.aria-invalid]="errors()['country'] ? true : null"
+          >
+            <option value="">Choose a country</option>
+            @for (c of countries; track c[0]) {
+              <option [value]="c[0]">{{ c[1] }}</option>
+            }
+          </select>
+          <span class="error" id="country-error">{{ errors()['country'] }}</span>
+        </div>
+        <h2>Your data, in short</h2>
+        <p>
+          We use your details to assess and work with you. We record your IP address and the time
+          you accept. You can ask to see, correct or delete your data later.
+        </p>
+        <p class="small muted">The full policies are placeholders until the legal texts arrive.</p>
+        <p>
+          <a href="/privacy" target="_blank" rel="noopener"
+            >Read the security policy and the privacy notice (opens in a new tab)</a
+          >
+        </p>
+        <label class="pick"
+          ><input
+            id="accepted"
+            type="checkbox"
+            [formControl]="accepted"
+            aria-describedby="accepted-error"
+            [attr.aria-invalid]="errors()['accepted'] ? true : null"
+          />I have read the security policy and the privacy notice.</label
+        >
+        <span class="error" id="accepted-error">{{ errors()['accepted'] }}</span>
+        <button class="btn primary" type="submit" [attr.aria-disabled]="busy()">
+          Send verification code
+        </button>
+      </form>
+    }
+    @case ('code') {
+      <form class="panel auth" (submit)="verify($event)" novalidate>
+        <h1 id="code-title" tabindex="-1">Enter your code</h1>
+        <p class="note good" role="status">
+          If {{ email.value }} can be used, a code is on its way. It works for 15 minutes.
+        </p>
+        <vms-error-summary [message]="problem()" />
+        <vms-text-field
+          fieldId="code"
+          label="Verification code"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          hint="8 digits. You can paste it."
+          [control]="code"
+        />
+        <button class="btn primary" type="submit">Confirm</button>
+        <button class="btn" type="button" (click)="back()">Change details or send again</button>
+      </form>
+    }
+    @case ('done') {
+      <div class="panel auth">
+        <h1 id="done-title" tabindex="-1">Account created</h1>
+        <p>Please sign in with your email and password.</p>
+        <a class="btn primary" routerLink="/sign-in">Go to sign in</a>
+      </div>
+    }
+  }
+</vms-auth-frame>

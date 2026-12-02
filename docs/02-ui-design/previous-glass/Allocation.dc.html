@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allocation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#083E49}a:hover{color:#14202B}
+:focus-visible{outline:3px solid #083E49;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.glass{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@media (prefers-contrast:more){.glass{background:#FFFFFF !important;border-color:#14202B !important}}
+p,li,dd{max-width:75ch}
+input,select,textarea{max-width:100%}
+#main{scroll-margin-top:16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:#FFFFFF;padding:12px 20px}
+@media (max-width:720px){.stack{min-width:0 !important}.stack thead{position:absolute;left:-9999px}.stack tr{display:block;padding:12px 0}.stack td,.stack th{display:block;padding:4px 16px !important}.stack td::before{content:attr(data-label) ": ";font-weight:700}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#FFFFFF !important}}
+button{transition:filter 150ms ease-out}button:hover{filter:brightness(.93)}button:active{filter:brightness(.86)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: radial-gradient(60% 40% at 12% 8%, #A9DEE4 0%, rgba(169,222,228,0) 100%), radial-gradient(55% 45% at 88% 20%, #BDD2F9 0%, rgba(189,210,249,0) 100%), radial-gradient(60% 45% at 30% 85%, #DACBF5 0%, rgba(218,203,245,0) 100%), #DCEBF2; color: #14202B; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.0625rem; line-height: 1.5">
+<a href="#main" class="skip">Skip to main content</a>
+<dc-import name="TopNav" area="staff" current="Work" who="Project Manager" hint-size="100%,80px"></dc-import>
+<main id="main" tabindex="-1" style="max-width: 1440px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2">Allocation</h1><p style="margin: 0; max-width: 66ch">Your rules assign files automatically. You can reassign a file, and you handle the ones the rules could not place.</p></div>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 1.625rem">Needs a person</h2>
+<p role="status" style="margin: 0; font-weight: 700">{{ summary }}</p>
+<sc-for list="{{ manual }}" as="j" hint-placeholder-count="1">
+<div class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10); padding: clamp(16px, 2.5vw, 28px); display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start">
+<div style="flex: 1 1 min(100%, 260px)"><h3 style="margin: 0 0 6px; font-size: 1.375rem">{{ j.id }}</h3><p style="margin: 0">{{ j.meta }}</p><p style="margin: 6px 0 0; color: #6E0F19">{{ j.why }}</p></div>
+<div style="flex: 2 1 min(100%, 420px); display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<p style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #FFF1CC; color: #5C3B00"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -4px; margin-right: 6px"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"></path></svg><strong>AI suggestion.</strong> {{ j.ai }}</p>
+<sc-if value="{{ j.open }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 min(100%, 220px)"><label for="{{ j.sel }}" style="font-weight: 700">Vendor for {{ j.id }}</label><select id="{{ j.sel }}" value="{{ j.vendor }}" onChange="{{ j.change }}" style="min-height: 48px; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit; background: #FFFFFF; color: #14202B"><sc-for list="{{ j.options }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></div>
+<button type="button" onClick="{{ j.assign }}" style="min-height: 48px; padding: 10px 24px; border: 0; border-radius: 8px; background: #083E49; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Assign {{ j.id }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ j.done }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #E1F3E9; color: #0F4F32"><strong>Assigned by you.</strong> {{ j.vendor }} will be emailed.</p></sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 1.625rem">Assigned automatically</h2>
+<sc-for list="{{ auto }}" as="j" hint-placeholder-count="3">
+<div class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10); padding: 20px 28px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center">
+<div style="flex: 1 1 min(100%, 260px)"><h3 style="margin: 0 0 4px; font-size: 1.25rem">{{ j.id }}</h3><p style="margin: 0">{{ j.meta }}</p></div>
+<div style="flex: 2 1 min(100%, 340px)"><p style="margin: 0"><strong>{{ j.vendor }}</strong></p><p style="margin: 0; color: #24323E">{{ j.rule }}</p></div>
+<sc-if value="{{ j.closed }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ j.start }}" style="min-height: 48px; padding: 10px 20px; border: 2px solid #083E49; border-radius: 8px; background: #FFFFFF; color: #083E49; font: inherit; font-weight: 700; cursor: pointer">Reassign {{ j.id }}</button></sc-if>
+<sc-if value="{{ j.moved }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #E6EBEF">Choose a new vendor and give a reason on the next screen.</p></sc-if>
+</div>
+</sc-for>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { vendor: 'Ravi Menon', done: false, moved: '' };
+}
+renderVals() {
+const s = this.state;
+const manual = [{ id: 'SJ-113', meta: 'Sample Journal. Copyediting, level 3. 31 pages.', why: 'All mapped vendors are full. Waiting 1 day.', ai: 'Ravi Menon has the nearest free capacity, but no level 3 medicine work on record. Please check.', vendor: s.vendor, sel: 'sel-113', open: !s.done, done: s.done, options: [{ v: 'Ravi Menon' }, { v: 'Mei Tanaka' }], change: (e) => this.setState({ vendor: e.target.value }), assign: () => this.setState({ done: true }) }];
+const auto = [
+['SJ-112', 'Copyediting, level 2. 24 pages.', 'Asha Raman', 'Rule: highest score at level 2 with free capacity'],
+['SB-021', 'Alt-text writing. 45 images.', 'Northline Pages Ltd', 'Rule: round robin, next in turn'],
+['SJ-110', 'Indexing. 310 proof pages.', 'Daniel Okoro', 'Rule: primary vendor']
+].map(([id, meta, vendor, rule]) => ({ id, meta, vendor, rule, closed: s.moved !== id, moved: s.moved === id, start: () => this.setState({ moved: id }) }));
+return { manual, auto, summary: s.done ? 'No files are waiting' : '1 file is waiting for you' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor applications | VMS</title>
+<link rel="stylesheet" href="vms.css">
+</head>
+<body data-area="staff" data-current="Vendors" data-who="HR Team" data-crumb='Vendors / Applications'>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1"><div class="row between"><h1>Vendor applications</h1><button type="button" class="btn">Export list to Excel (emails masked, logged)</button></div>
+<div class="stats"><div class="stat glass"><b>3</b><span class="small">New</span></div><div class="stat glass"><b>1</b><span class="small">BU (business unit) review</span></div><div class="stat glass"><b>1</b><span class="small">Evaluation</span></div><div class="stat glass"><b>1</b><span class="small">Overdue</span></div></div>
+<section class="glass"><div class="row between" style="padding:8px 12px"><div class="row" role="group" aria-label="Filter by stage"><button type="button" class="btn on" aria-pressed="true" data-filter="All">All</button><button type="button" class="btn" aria-pressed="false" data-filter="New">New</button><button type="button" class="btn" aria-pressed="false" data-filter="BU Review">BU Review</button><button type="button" class="btn" aria-pressed="false" data-filter="Evaluation">Evaluation</button></div><span id="count" role="status" class="small">5 applications shown</span></div>
+<div class="tw" tabindex="0" role="region" aria-label="Applications"><table><thead><tr><th scope="col">Applicant</th><th scope="col">Type</th><th scope="col">Services</th><th scope="col">Registered</th><th scope="col">Stage</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody><tr data-stage="New"><th scope="row">Asha Raman</th><td>Individual, India</td><td>Copyediting</td><td>30-Nov-2026</td><td>New</td><td><span class="pill ">Waiting for HR</span></td><td><a href="application-review.html">Review Asha Raman</a></td></tr><tr data-stage="New"><th scope="row">Daniel Okoro</th><td>Individual, foreign</td><td>Indexing</td><td>29-Nov-2026</td><td>New</td><td><span class="pill ">Waiting for HR</span></td><td><a href="application-review.html">Review Daniel Okoro</a></td></tr><tr data-stage="New"><th scope="row">Northline Pages Ltd</th><td>Company</td><td>Alt-text writing</td><td>26-Nov-2026</td><td>New</td><td><span class="pill red">Overdue 2 working days</span></td><td><a href="application-review.html">Review Northline Pages Ltd</a></td></tr><tr data-stage="BU Review"><th scope="row">Mei Tanaka</th><td>Individual, foreign</td><td>XML conversion</td><td>25-Nov-2026</td><td>BU Review</td><td><span class="pill blue">Sent to BU Head</span></td><td><a href="application-review.html">Review Mei Tanaka</a></td></tr><tr data-stage="Evaluation"><th scope="row">Ravi Menon</th><td>Individual, India</td><td>Proofreading</td><td>20-Nov-2026</td><td>Evaluation</td><td><span class="pill amber">Assessment submitted</span></td><td><a href="application-review.html">Review Ravi Menon</a></td></tr></tbody></table></div></section>
+<p class="small muted">HR means Human Resources.</p></main>
+<script src="vms.js"></script>
+</body>
+</html>

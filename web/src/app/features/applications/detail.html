@@ -1,0 +1,332 @@
+<p><a routerLink="/applications">Applications</a></p>
+@if (missing()) {
+  <h1>Application not found</h1>
+  <p>It does not exist, or it is not in your business unit.</p>
+}
+@if (view(); as v) {
+  <div class="row">
+    <h1 id="title" tabindex="-1">{{ v.key }} {{ v.name ?? 'Vendor' }}: {{ v.service }}</h1>
+    <span class="tag" [class.bad]="v.state === 'NotAccepted' || v.state === 'NotPassed'">{{
+      v.label
+    }}</span>
+  </div>
+  <p role="status" [class.note]="said()" [class.good]="said()">{{ said() }}</p>
+  <vms-error-summary [message]="problem()" />
+  <section class="panel card" aria-labelledby="flow">
+    <h2 id="flow">Onboarding status</h2>
+    <vms-flow-diagram [steps]="v.steps" label="Steps" />
+  </section>
+  <div class="cols">
+    <div>
+      @if (v.actions.length) {
+        <form class="panel card" aria-labelledby="decide" (submit)="decide($event)" novalidate>
+          <h2 id="decide" tabindex="-1">Your decision for {{ v.service }}</h2>
+          <p class="small muted">A person decides. AI does not accept or reject anyone.</p>
+          <fieldset id="decision" tabindex="-1" aria-describedby="action-error">
+            <legend>Decision</legend>
+            <div class="row">
+              @for (item of v.actions; track item) {
+                <label class="pick">
+                  <input
+                    type="radio"
+                    name="action"
+                    [value]="item"
+                    [checked]="action() === item"
+                    (change)="action.set(item)"
+                  />{{ label(item) }}</label
+                >
+              }
+            </div>
+            <span class="error" id="action-error">{{ errors()['action'] }}</span>
+          </fieldset>
+          @switch (needs(action())) {
+            @case ('reason') {
+              <div class="field">
+                <label for="reason">Reason *</label>
+                <textarea
+                  id="reason"
+                  rows="3"
+                  maxlength="1000"
+                  aria-required="true"
+                  aria-describedby="reason-hint reason-error"
+                  [attr.aria-invalid]="errors()['reason'] ? true : null"
+                  [formControl]="reason"
+                ></textarea>
+                <span class="small muted" id="reason-hint"
+                  >The applicant will see this. Do not include health or personal remarks.</span
+                >
+                <span class="error" id="reason-error">{{ errors()['reason'] }}</span>
+              </div>
+            }
+            @case ('unit') {
+              <div class="field narrow">
+                <label for="unit">Business unit *</label>
+                <select
+                  id="unit"
+                  aria-required="true"
+                  aria-describedby="unit-error"
+                  [attr.aria-invalid]="errors()['unit'] ? true : null"
+                  [formControl]="unit"
+                >
+                  <option value="">Choose</option>
+                  @for (item of v.units; track item.id) {
+                    <option [value]="item.id">{{ item.name }}</option>
+                  }
+                </select>
+                <span class="error" id="unit-error">{{ errors()['unit'] }}</span>
+              </div>
+            }
+            @case ('ratings') {
+              @if (v.assessment?.processes?.length) {
+                <fieldset aria-describedby="ratings-error">
+                  <legend>Ratings, 1 (low) to 5 (high)</legend>
+                  @if (v.assessment!.processes!.length > 1) {
+                    <div class="field narrow">
+                      <label for="process">Process *</label>
+                      <select id="process" (change)="setProcess($event)">
+                        <option value="" [selected]="!process()">Choose</option>
+                        @for (item of v.assessment!.processes; track item.code) {
+                          <option [value]="item.code" [selected]="process()?.code === item.code">
+                            {{ item.name }}
+                          </option>
+                        }
+                      </select>
+                    </div>
+                  }
+                  @for (item of process()?.parameters; track item.code) {
+                    <div class="field narrow">
+                      <label [for]="item.code">{{ item.name }} *</label>
+                      <select [id]="item.code" (change)="rate(item.code, $event)">
+                        <option value="" [selected]="!ratings()[item.code]">Choose</option>
+                        @for (n of [1, 2, 3, 4, 5]; track n) {
+                          <option [value]="n" [selected]="ratings()[item.code] === n">
+                            {{ n }}
+                          </option>
+                        }
+                      </select>
+                    </div>
+                  }
+                  <span class="error" id="ratings-error">{{ errors()['ratings'] }}</span>
+                </fieldset>
+              } @else {
+                <p>The document names no rating items for this service.</p>
+              }
+              <div class="field">
+                <label for="remarks">Remarks (optional, for staff)</label>
+                <textarea id="remarks" rows="2" maxlength="2000" [formControl]="remarks"></textarea>
+              </div>
+            }
+            @case ('due') {
+              <div class="field narrow">
+                <label for="test">Test file *</label>
+                <select
+                  id="test"
+                  aria-required="true"
+                  aria-describedby="test-error"
+                  [attr.aria-invalid]="errors()['test'] ? true : null"
+                  [formControl]="test"
+                >
+                  <option value="">Choose</option>
+                  @for (item of v.tests; track item.id) {
+                    <option [value]="item.id">{{ item.name }}, version {{ item.versionNo }}</option>
+                  }
+                </select>
+                <span class="error" id="test-error">{{ errors()['test'] }}</span>
+                @if (!v.tests?.length) {
+                  <p class="small">
+                    There is no test for this service yet.
+                    <a routerLink="/admin/tests">Add a test file</a>
+                  </p>
+                }
+              </div>
+              <div class="field narrow">
+                <label for="due">Assessment due date *</label>
+                <input
+                  id="due"
+                  type="date"
+                  aria-required="true"
+                  aria-describedby="due-error"
+                  [attr.aria-invalid]="errors()['due'] ? true : null"
+                  [formControl]="due"
+                />
+                <span class="error" id="due-error">{{ errors()['due'] }}</span>
+              </div>
+            }
+          }
+          <div>
+            <button class="btn primary" type="submit" [attr.aria-disabled]="busy()">
+              Save the decision
+            </button>
+          </div>
+        </form>
+      }
+      @if (v.contract || v.lastStep) {
+        <vms-contract-panel
+          [key]="v.key"
+          [contract]="v.contract"
+          [last]="v.lastStep"
+          (changed)="contractChanged($event)"
+        />
+      }
+      @if (v.ai; as ai) {
+        <vms-ai-help
+          [key]="v.key"
+          [allowed]="ai.allowed"
+          [items]="ai.items"
+          (changed)="refresh()"
+          (use)="useRatings($event)"
+        />
+      }
+      @if (v.assessment; as assessment) {
+        <vms-assessment-panel [key]="v.key" [view]="assessment" (changed)="refresh($event)" />
+      }
+      <section class="panel card" aria-labelledby="details">
+        <h2 id="details">Submitted details</h2>
+        @for (section of v.sections; track section.title) {
+          <h3>{{ section.title }}</h3>
+          <dl class="facts">
+            @for (item of section.items; track $index) {
+              <dt>{{ item.label }}</dt>
+              <dd>{{ item.value }}</dd>
+            }
+          </dl>
+        }
+        @if (v.isShortForm) {
+          <p>The customer wanted no questionnaire, so no questions were asked.</p>
+        }
+        @if (v.hidden.length) {
+          <p class="small muted">Hidden for your role: {{ v.hidden.join(', ') }}.</p>
+        }
+        @if (v.files.length) {
+          <h3>Files (opening is logged)</h3>
+          <div class="row">
+            @for (file of v.files; track file.kind) {
+              <a
+                class="btn"
+                download
+                [href]="'/api/applications/' + v.key + '/files/' + file.kind"
+                >{{ file.label }}</a
+              >
+            }
+          </div>
+        }
+      </section>
+      <section class="panel card" aria-labelledby="activity">
+        <h2 id="activity">Activity</h2>
+        <ul>
+          @for (entry of v.activity; track $index) {
+            <li>
+              <strong>{{ entry.to }}</strong>
+              <span class="small muted">
+                {{ entry.at | date: 'dd-MMM-y, HH:mm' }}{{ entry.by ? ', ' + entry.by : '' }}</span
+              >
+              @if (entry.reason) {
+                <br />{{ entry.reason }}
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+    <div>
+      <section class="panel card" aria-labelledby="facts">
+        <h2 id="facts">Details</h2>
+        <dl class="facts">
+          <dt>Assignee</dt>
+          <dd>{{ v.assignee || 'Nobody' }}</dd>
+          <dt>Due</dt>
+          <dd>
+            {{ v.due ? (v.due | date: 'dd-MMM-y') : 'No date' }}
+            @if (late(v); as text) {
+              <span class="tag bad">{{ text }}</span>
+            }
+          </dd>
+          <dt>Route</dt>
+          <dd>{{ routes[v.route] ?? v.route }}</dd>
+          <dt>Business unit</dt>
+          <dd>{{ v.unit ?? 'Not set' }}</dd>
+          @if (!v.maySetPriority) {
+            <dt>Priority</dt>
+            <dd>{{ v.priority }}</dd>
+          }
+        </dl>
+        @if (v.maySetPriority) {
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" (change)="setPriority($event)">
+              @for (item of ['High', 'Medium', 'Low']; track item) {
+                <option [value]="item" [selected]="item === v.priority">{{ item }}</option>
+              }
+            </select>
+          </div>
+        }
+      </section>
+      @if (v.notes; as notes) {
+        <section class="panel card" aria-labelledby="notes">
+          <h2 id="notes">Internal notes</h2>
+          <p class="small muted">The vendor can ask to see these. Write only what is needed.</p>
+          <ul>
+            @for (item of notes; track $index) {
+              <li>
+                {{ item.text }}<br />
+                <span class="small muted"
+                  >{{ item.at | date: 'dd-MMM-y, HH:mm'
+                  }}{{ item.author ? ', ' + item.author : '' }}</span
+                >
+              </li>
+            } @empty {
+              <li>No notes.</li>
+            }
+          </ul>
+          @if (v.mayNote) {
+            <form class="stack" (submit)="addNote($event)" novalidate>
+              <div class="field">
+                <label for="note">New note</label>
+                <textarea
+                  id="note"
+                  rows="2"
+                  maxlength="2000"
+                  aria-describedby="note-error"
+                  [attr.aria-invalid]="errors()['note'] ? true : null"
+                  [formControl]="note"
+                ></textarea>
+                <span class="error" id="note-error">{{ errors()['note'] }}</span>
+              </div>
+              <div><button class="btn" type="submit">Add note</button></div>
+            </form>
+          }
+        </section>
+      }
+      @if (v.reopenAllowed) {
+        <p class="note good">
+          Reopening was allowed on {{ v.reopenAllowed | date: 'dd-MMM-y' }}. A Technology Admin does
+          the second step.
+        </p>
+      }
+      @if (v.mayAllowReopen) {
+        <form
+          class="panel card"
+          aria-labelledby="reopen-title"
+          (submit)="allowReopen($event)"
+          novalidate
+        >
+          <h2 id="reopen-title">Allow reopening</h2>
+          <div class="field">
+            <label for="reopen">Reason *</label>
+            <textarea
+              id="reopen"
+              rows="2"
+              maxlength="1000"
+              aria-required="true"
+              aria-describedby="reopen-error"
+              [attr.aria-invalid]="errors()['reopen'] ? true : null"
+              [formControl]="reopen"
+            ></textarea>
+            <span class="error" id="reopen-error">{{ errors()['reopen'] }}</span>
+          </div>
+          <div><button class="btn" type="submit">Allow reopening</button></div>
+        </form>
+      }
+    </div>
+  </div>
+}

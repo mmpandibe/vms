@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allocation | VMS</title>
+<link rel="stylesheet" href="vms.css">
+</head>
+<body data-area="staff" data-current="Work" data-who="Project Manager" data-crumb='Work / Allocation'>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1"><div class="row between"><h1>Allocation</h1><b id="wait" role="status">1 file is waiting for you</b></div>
+<p>Your rules assign files automatically. You can reassign a file, and you handle the ones the rules could not place.</p>
+<section class="glass card"><div class="row"><h2>SJ-113 needs a person</h2><span class="pill red">All mapped vendors are full</span><span class="pill ">Waiting 1 day</span></div><p>Sample Journal. Copyediting, level 3. 31 pages.</p>
+<div class="ai" data-mark><p><b>AI suggestion.</b> Ravi Menon has the nearest free capacity, but no level 3 medicine work on record. Please check.</p></div>
+<div id="assign-f" class="row" style="align-items:flex-end"><div class="f" style="flex:0 1 260px"><label for="v113">Vendor for SJ-113</label><select id="v113"><option>Ravi Menon</option><option>Mei Tanaka</option></select></div><button type="button" id="assign" class="btn p">Assign SJ-113</button></div><p id="assigned" role="status"></p></section>
+<section class="glass"><h2 style="padding:8px 12px">Assigned automatically</h2><div class="tw" tabindex="0" role="region" aria-label="Assigned automatically"><table><thead><tr><th scope="col">File</th><th scope="col">Service</th><th scope="col">Size</th><th scope="col">Vendor</th><th scope="col">Rule</th><th scope="col">Action</th></tr></thead><tbody><tr ><th scope="row">SJ-112</th><td>Copyediting, level 2</td><td>24 pages</td><td>Asha Raman</td><td>Highest score with free capacity</td><td><button type="button" class="btn" data-re>Reassign SJ-112</button></td></tr><tr ><th scope="row">SB-021</th><td>Alt-text writing</td><td>45 images</td><td>Northline Pages Ltd</td><td>Round robin, next in turn</td><td><button type="button" class="btn" data-re>Reassign SB-021</button></td></tr><tr ><th scope="row">SJ-110</th><td>Indexing</td><td>310 pages</td><td>Daniel Okoro</td><td>Primary vendor</td><td><button type="button" class="btn" data-re>Reassign SJ-110</button></td></tr></tbody></table></div></section></main>
+<script src="vms.js"></script>
+</body>
+</html>

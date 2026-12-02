@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vms.Api/Vms.Api.csproj" />
+    <Project Path="src/Vms.Shared/Vms.Shared.csproj" />
+    <Project Path="src/Vms.Contracts/Vms.Contracts.csproj" />
+    <Project Path="src/Vms.Security/Vms.Security.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/Vms.Identity/Vms.Identity.csproj" />
+    <Project Path="src/Modules/Vms.Privacy/Vms.Privacy.csproj" />
+    <Project Path="src/Modules/Vms.Audit/Vms.Audit.csproj" />
+    <Project Path="src/Modules/Vms.Documents/Vms.Documents.csproj" />
+    <Project Path="src/Modules/Vms.Vendors/Vms.Vendors.csproj" />
+    <Project Path="src/Modules/Vms.Onboarding/Vms.Onboarding.csproj" />
+    <Project Path="src/Modules/Vms.Catalog/Vms.Catalog.csproj" />
+    <Project Path="src/Modules/Vms.Work/Vms.Work.csproj" />
+    <Project Path="src/Modules/Vms.Feedback/Vms.Feedback.csproj" />
+    <Project Path="src/Modules/Vms.Performance/Vms.Performance.csproj" />
+    <Project Path="src/Modules/Vms.Billing/Vms.Billing.csproj" />
+    <Project Path="src/Modules/Vms.Assistant/Vms.Assistant.csproj" />
+    <Project Path="src/Modules/Vms.Integration/Vms.Integration.csproj" />
+    <Project Path="src/Modules/Vms.Notifications/Vms.Notifications.csproj" />
+    <Project Path="src/Modules/Vms.Support/Vms.Support.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vms.UnitTests/Vms.UnitTests.csproj" />
+    <Project Path="tests/Vms.ArchitectureTests/Vms.ArchitectureTests.csproj" />
+    <Project Path="tests/Vms.IntegrationTests/Vms.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Vms.Database/Vms.Database.csproj" />
+    <Project Path="tools/Vms.IntegrationStub/Vms.IntegrationStub.csproj" />
+    <Project Path="tools/Vms.SeedData/Vms.SeedData.csproj" />
+  </Folder>
+</Solution>

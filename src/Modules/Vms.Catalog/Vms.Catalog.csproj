@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vms.UnitTests" />
+    <InternalsVisibleTo Include="Vms.IntegrationTests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Vms.Shared/Vms.Shared.csproj" />
+    <ProjectReference Include="../../Vms.Contracts/Vms.Contracts.csproj" />
+    <ProjectReference Include="../../Vms.Security/Vms.Security.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

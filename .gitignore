@@ -1,0 +1,21 @@
+# build
+bin/
+obj/
+dist/
+node_modules/
+.angular/
+TestResults/
+test-results/
+playwright-report/
+coverage/
+# tools
+.vs/
+*.user
+# secrets and local data: never commit
+.env
+.env.*
+*.pfx
+*.key
+appsettings.Local.json
+local-data/
+artifacts/

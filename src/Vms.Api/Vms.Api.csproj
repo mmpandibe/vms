@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Vms.Shared/Vms.Shared.csproj" />
+    <ProjectReference Include="../Vms.Security/Vms.Security.csproj" />
+    <ProjectReference Include="../Modules/Vms.Identity/Vms.Identity.csproj" />
+    <ProjectReference Include="../Modules/Vms.Privacy/Vms.Privacy.csproj" />
+    <ProjectReference Include="../Modules/Vms.Audit/Vms.Audit.csproj" />
+    <ProjectReference Include="../Modules/Vms.Documents/Vms.Documents.csproj" />
+    <ProjectReference Include="../Modules/Vms.Vendors/Vms.Vendors.csproj" />
+    <ProjectReference Include="../Modules/Vms.Onboarding/Vms.Onboarding.csproj" />
+    <ProjectReference Include="../Modules/Vms.Catalog/Vms.Catalog.csproj" />
+    <ProjectReference Include="../Modules/Vms.Work/Vms.Work.csproj" />
+    <ProjectReference Include="../Modules/Vms.Feedback/Vms.Feedback.csproj" />
+    <ProjectReference Include="../Modules/Vms.Performance/Vms.Performance.csproj" />
+    <ProjectReference Include="../Modules/Vms.Billing/Vms.Billing.csproj" />
+    <ProjectReference Include="../Modules/Vms.Assistant/Vms.Assistant.csproj" />
+    <ProjectReference Include="../Modules/Vms.Integration/Vms.Integration.csproj" />
+    <ProjectReference Include="../Modules/Vms.Notifications/Vms.Notifications.csproj" />
+    <ProjectReference Include="../Modules/Vms.Support/Vms.Support.csproj" />
+  </ItemGroup>
+</Project>

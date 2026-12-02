@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review your registration details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#083E49}a:hover{color:#14202B}
+:focus-visible{outline:3px solid #083E49;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.glass{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@media (prefers-contrast:more){.glass{background:#FFFFFF !important;border-color:#14202B !important}}
+p,li,dd{max-width:75ch}
+input,select,textarea{max-width:100%}
+#main{scroll-margin-top:16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:#FFFFFF;padding:12px 20px}
+@media (max-width:720px){.stack{min-width:0 !important}.stack thead{position:absolute;left:-9999px}.stack tr{display:block;padding:12px 0}.stack td,.stack th{display:block;padding:4px 16px !important}.stack td::before{content:attr(data-label) ": ";font-weight:700}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#FFFFFF !important}}
+button{transition:filter 150ms ease-out}button:hover{filter:brightness(.93)}button:active{filter:brightness(.86)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: radial-gradient(60% 40% at 12% 8%, #A9DEE4 0%, rgba(169,222,228,0) 100%), radial-gradient(55% 45% at 88% 20%, #BDD2F9 0%, rgba(189,210,249,0) 100%), radial-gradient(60% 45% at 30% 85%, #DACBF5 0%, rgba(218,203,245,0) 100%), #DCEBF2; color: #14202B; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.0625rem; line-height: 1.5">
+<a href="#main" class="skip">Skip to main content</a>
+<dc-import name="TopNav" area="vendor" current="Registration" who="Asha Raman" hint-size="100%,80px"></dc-import>
+<main id="main" tabindex="-1" style="max-width: 1440px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #24323E">Step 3 of 4: Review</p>
+<h1 style="margin: 0; font-size: clamp(1.75rem, 4vw, 2.375rem); line-height: 1.2">Check what we found in your resume</h1>
+<p style="margin: 0; max-width: 64ch">Suggestions are marked beside each field, like notes on a proof. Accept, change or clear each one.</p>
+<p role="status" style="margin: 8px 0 0; font-weight: 700">{{ progress }}</p>
+</div>
+<sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+<section role="alert" style="background: #FDE8E8; border: 2px solid #6E0F19; border-radius: 12px; padding: 20px 24px; color: #6E0F19">
+<h2 style="margin: 0 0 8px; font-size: 1.375rem">Some details still need your review</h2>
+<ul style="margin: 0; padding-left: 22px"><sc-for list="{{ pending }}" as="p" hint-placeholder-count="2"><li><a href="{{ p.jump }}" style="display: inline-block; min-height: 44px; box-sizing: border-box; padding: 9px 0; color: #6E0F19">{{ p.label }}</a></li></sc-for></ul>
+</section>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<section role="status" style="background: #E1F3E9; border: 2px solid #0F4F32; border-radius: 12px; padding: 20px 24px; color: #0F4F32">
+<h2 style="margin: 0 0 8px; font-size: 1.375rem">Everything suggested is reviewed</h2>
+<p style="margin: 0">Next you answer the security questions and see one summary page before you submit.</p>
+</section>
+</sc-if>
+<section class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10); padding: clamp(16px, 2.5vw, 28px); display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 1.625rem">Details from your resume</h2>
+<sc-for list="{{ fields }}" as="f" hint-placeholder-count="8">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 18px 0; border-top: 1px solid #9AA9B5; align-items: flex-start">
+<div style="flex: 3 1 min(100%, 360px); display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<label for="{{ f.id }}" style="font-weight: 700">{{ f.label }}</label>
+<input id="{{ f.id }}" type="text" autocomplete="{{ f.ac }}" value="{{ f.value }}" onChange="{{ f.change }}" aria-describedby="{{ f.noteId }}" style="min-height: 48px; box-sizing: border-box; width: 100%; padding: 10px 14px; border: 2px solid {{ f.line }}; border-radius: 8px; font: inherit; color: #14202B; background: #FFFFFF">
+<sc-if value="{{ f.err }}" hint-placeholder-val="{{ false }}"><span style="color: #6E0F19; font-weight: 700">Accept, change or clear this suggestion.</span></sc-if>
+</div>
+<div style="flex: 2 1 min(100%, 280px); display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<p id="{{ f.noteId }}" style="margin: 0; padding: 8px 12px; border-radius: 8px; background: {{ f.bg }}; color: {{ f.fg }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -4px; margin-right: 6px"><path d="{{ f.icon }}"></path></svg><strong>{{ f.status }}</strong> {{ f.source }}</p>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{ f.accept }}" aria-label="{{ f.acceptLabel }}" style="min-height: 48px; padding: 8px 20px; border: 2px solid #083E49; border-radius: 8px; background: #FFFFFF; color: #083E49; font: inherit; font-weight: 700; cursor: pointer">Accept</button>
+<button type="button" onClick="{{ f.clear }}" aria-label="{{ f.clearLabel }}" style="min-height: 48px; padding: 8px 20px; border: 2px solid #455360; border-radius: 8px; background: #FFFFFF; color: #14202B; font: inherit; cursor: pointer">Clear</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+<section class="glass" style="background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10); padding: clamp(16px, 2.5vw, 28px); display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 1.625rem">Details only you enter</h2>
+<p style="margin: 0; max-width: 64ch">AI never fills these in.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="pan" style="font-weight: 700">PAN (Permanent Account Number)</label><input id="pan" type="text" style="min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit"><span style="color: #24323E">10 characters. The fourth is P for an individual.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="aad" style="font-weight: 700">Aadhaar number (optional)</label><input id="aad" type="text" inputmode="numeric" style="min-height: 48px; box-sizing: border-box; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit"><span style="color: #24323E">Shown as XXXX-XXXX-1234 after you submit.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="gen" style="font-weight: 700">Gender (optional)</label><select id="gen" style="min-height: 48px; padding: 10px 14px; border: 2px solid #455360; border-radius: 8px; font: inherit; background: #FFFFFF; color: #14202B"><option>Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary or third gender</option><option>Prefer to self-describe</option></select></div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<button type="button" onClick="{{ next }}" style="min-height: 48px; padding: 12px 28px; border: 0; border-radius: 8px; background: #083E49; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Continue to security questions</button>
+<a href="VendorHome.dc.html" style="min-height: 48px; box-sizing: border-box; padding: 11px 24px; border: 2px solid #455360; border-radius: 8px; background: #FFFFFF; color: #14202B; text-decoration: none">Save and finish later</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+const s = (id, label, value, source) => ({ id, label, value, source, st: 'suggested' });
+this.state = { tried: false, fields: [
+s('fn', 'First name', 'Asha', 'From page 1, heading'),
+s('ln', 'Last name', 'Raman', 'From page 1, heading'),
+s('mob', 'Mobile number', '+91 00000 00000', 'From page 1, contact'),
+s('edu', 'Educational background', 'MA, English Literature', 'From page 2, Education'),
+s('exp', 'Experience in years', '8', 'Worked out from dates on page 1. Please check.'),
+s('srv', 'Services', 'Copyediting, Editorial proofreading', 'From page 1, Skills'),
+s('sub', 'Areas of specialization', 'Humanities, Medicine', 'From page 1, Projects'),
+s('sum', 'Summary', 'Copyeditor with experience in journals and books.', 'Written from page 1')
+] };
+}
+renderVals() {
+const set = (id, patch) => this.setState(({ fields }) => ({ fields: fields.map((f) => f.id === id ? { ...f, ...patch } : f) }));
+const look = { suggested: ['Suggested.', '#FFF1CC', '#5C3B00'], accepted: ['Accepted.', '#E1F3E9', '#0F4F32'], edited: ['Changed by you.', '#E1F3E9', '#0F4F32'], cleared: ['Cleared.', '#E6EBEF', '#14202B'] };
+const fields = this.state.fields.map((f) => ({ ...f, noteId: f.id + '-note', status: look[f.st][0], bg: look[f.st][1], fg: look[f.st][2], source: f.st === 'suggested' ? f.source : '', open: f.st === 'suggested', ac: ({ fn: 'given-name', ln: 'family-name', mob: 'tel' })[f.id] || 'off', jump: '#' + f.id, err: this.state.tried && f.st === 'suggested', line: this.state.tried && f.st === 'suggested' ? '#6E0F19' : '#455360', icon: f.st === 'suggested' ? 'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' : f.st === 'cleared' ? 'M6 6l12 12M18 6L6 18' : 'M5 12l5 5 9-10',
+change: (e) => set(f.id, { value: e.target.value, st: 'edited' }), accept: () => set(f.id, { st: 'accepted' }), clear: () => set(f.id, { value: '', st: 'cleared' }), acceptLabel: 'Accept ' + f.label, clearLabel: 'Clear ' + f.label }));
+const pending = fields.filter((f) => f.open);
+return { fields, pending, progress: pending.length + ' of ' + fields.length + ' suggestions still to review', showError: this.state.tried && pending.length > 0, done: this.state.tried && pending.length === 0, next: () => this.setState({ tried: true }) };
+}
+}
+</script>
+</body>
+</html>

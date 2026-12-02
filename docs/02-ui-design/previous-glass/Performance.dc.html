@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor performance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+body{margin:0}
+a{color:#083E49}a:hover{color:#14202B}
+:focus-visible{outline:3px solid #083E49;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.glass{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+@media (prefers-contrast:more){.glass{background:#FFFFFF !important;border-color:#14202B !important}}
+p,li,dd{max-width:75ch}
+input,select,textarea{max-width:100%}
+#main{scroll-margin-top:16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:9;background:#FFFFFF;padding:12px 20px}
+@media (max-width:720px){.stack{min-width:0 !important}.stack thead{position:absolute;left:-9999px}.stack tr{display:block;padding:12px 0}.stack td,.stack th{display:block;padding:4px 16px !important}.stack td::before{content:attr(data-label) ": ";font-weight:700}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#FFFFFF !important}}
+button{transition:filter 150ms ease-out}button:hover{filter:brightness(.93)}button:active{filter:brightness(.86)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: radial-gradient(60% 40% at 12% 8%, #A9DEE4 0%, rgba(169,222,228,0) 100%), radial-gradient(55% 45% at 88% 20%, #BDD2F9 0%, rgba(189,210,249,0) 100%), radial-gradient(60% 45% at 30% 85%, #DACBF5 0%, rgba(218,203,245,0) 100%), #DCEBF2; color: #14202B; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 1.0625rem; line-height: 1.5">
+<a href="#main" class="skip">Skip to main content</a>
+<dc-import name="TopNav" area="staff" current="Performance" who="Project Manager" hint-size="100%,80px"></dc-import>
+<main id="main" tabindex="-1" style="max-width: 1440px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2">Asha Raman, copyediting level 2</h1><p style="margin: 0">01-Sep-2026 to 30-Nov-2026. Sample figures: 40 files worked on, 16 sampled (40%).</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section class="glass" style="flex: 3 1 min(100%, 520px); min-width: 0; background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10); padding: clamp(16px, 2.5vw, 28px); box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 1.5rem">How the score is made up</h2>
+<ul aria-label="Legend" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px"><li style="display: flex; gap: 8px; align-items: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 4px; background: #083E49"></span>Adds to the score (plus)</li><li style="display: flex; gap: 8px; align-items: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 4px; background: repeating-linear-gradient(45deg, #6E0F19 0 4px, #FFFFFF 4px 7px)"></span>Lowers the score (minus, striped)</li></ul>
+<sc-for list="{{ parts }}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 16px"><span style="font-weight: 700">{{ p.label }}</span><span>{{ p.text }}</span></div>
+<div aria-hidden="true" style="height: 16px; background: #E6EBEF; border-radius: 4px"><div style="height: 16px; width: {{ p.w }}; background: {{ p.c }}; border-radius: 4px"></div></div>
+</div>
+</sc-for>
+<p style="margin: 0; padding-top: 16px; border-top: 1px solid #9AA9B5; font-size: 1.5rem; font-weight: 700">Total score: 93 out of 100</p>
+<p style="margin: 0; color: #24323E">90 + 10 - 5 - 2 = 93. Fixed formula, calculated without AI. TAT means turnaround time.</p>
+</section>
+<section style="flex: 2 1 min(100%, 320px); background: #FFF1CC; color: #5C3B00; border-radius: 12px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 1.375rem"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -3px; margin-right: 8px"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"></path></svg>AI summary (a suggestion)</h2>
+<p style="margin: 0">Most files arrived on time. Negative feedback was mainly about reference formatting.</p>
+<h3 style="margin: 0; font-size: 1.125rem">Suggested micro ratings, 1 to 5</h3>
+<ul style="margin: 0; padding-left: 22px"><li>Basic grammar: 5</li><li>Reference handling: 3</li><li>Technical skills: 4</li></ul>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ confirm }}" style="min-height: 48px; padding: 10px 20px; border: 0; border-radius: 8px; background: #083E49; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">Confirm ratings</button><button type="button" style="min-height: 48px; padding: 10px 20px; border: 2px solid #5C3B00; border-radius: 8px; background: #FFFFFF; color: #14202B; font: inherit; cursor: pointer">Change ratings</button></div></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-weight: 700">Confirmed by you. The vendor can now see and contest them.</p></sc-if>
+</section>
+</div>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 1.5rem">Level 2 vendors by score</h2>
+<div class="glass" tabindex="0" role="region" aria-label="Level 2 vendor scores table" style="overflow-x: auto; background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 8px 32px rgba(20,32,43,0.18), inset 0 1px 0 #FFFFFF, inset 0 -1px 0 rgba(20,32,43,0.10)">
+<table class="stack" role="table" style="width: 100%; min-width: 600px; border-collapse: collapse; text-align: left">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="padding: 14px 18px">Vendor</th><th role="columnheader" scope="col" style="padding: 14px 18px">Score</th><th role="columnheader" scope="col" style="padding: 14px 18px">TAT</th><th role="columnheader" scope="col" style="padding: 14px 18px">Capacity free this week</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row" style="border-top: 1px solid #9AA9B5"><th role="rowheader" scope="row" style="padding: 14px 18px">Asha Raman</th><td role="cell" data-label="Score" style="padding: 14px 18px">93</td><td role="cell" data-label="TAT" style="padding: 14px 18px">90%</td><td role="cell" data-label="Capacity free this week" style="padding: 14px 18px">2 files</td></tr>
+<tr role="row" style="border-top: 1px solid #9AA9B5"><th role="rowheader" scope="row" style="padding: 14px 18px">Ravi Menon</th><td role="cell" data-label="Score" style="padding: 14px 18px">88</td><td role="cell" data-label="TAT" style="padding: 14px 18px">92%</td><td role="cell" data-label="Capacity free this week" style="padding: 14px 18px">4 files</td></tr>
+<tr role="row" style="border-top: 1px solid #9AA9B5"><th role="rowheader" scope="row" style="padding: 14px 18px">Mei Tanaka</th><td role="cell" data-label="Score" style="padding: 14px 18px">84</td><td role="cell" data-label="TAT" style="padding: 14px 18px">86%</td><td role="cell" data-label="Capacity free this week" style="padding: 14px 18px">Full</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { ok: false }; }
+renderVals() {
+return { open: !this.state.ok, done: this.state.ok, confirm: () => this.setState({ ok: true }), parts: [
+{ label: 'On time (TAT)', text: 'plus 90%', w: '90%', c: '#083E49' },
+{ label: 'Positive feedback', text: 'plus 10%', w: '10%', c: '#083E49' },
+{ label: 'Negative feedback', text: 'minus 5%', w: '5%', c: 'repeating-linear-gradient(45deg, #6E0F19 0 4px, #FFFFFF 4px 7px)' },
+{ label: 'Customer negative feedback', text: 'minus 2%', w: '2%', c: 'repeating-linear-gradient(45deg, #6E0F19 0 4px, #FFFFFF 4px 7px)' }
+] };
+}
+}
+</script>
+</body>
+</html>

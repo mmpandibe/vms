@@ -1,0 +1,180 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  flex: 1 0 190px;
+}
+:host(.rail) {
+  flex: 0 0 52px;
+}
+.side {
+  min-height: calc(100vh - 16px);
+  padding: 8px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+h2 {
+  padding: 10px 8px 4px;
+  font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding: 4px 8px;
+  border-radius: 7px;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.item:hover,
+.toggle:hover {
+  background: rgb(255 255 255 / 70%);
+}
+.active {
+  background: var(--soft-green);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+.off {
+  color: var(--muted);
+}
+.toggle {
+  justify-content: center;
+  width: var(--control-height);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  cursor: pointer;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.toggle .label,
+:host(.rail) .label,
+:host(.rail) .name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host(.rail) .brand {
+  flex-direction: column;
+  padding: 4px 0 8px;
+}
+:host(.rail) .toggle {
+  margin: 0;
+}
+:host(.rail) .item {
+  justify-content: center;
+  padding: 4px;
+}
+:host(.rail) h2 {
+  height: 1px;
+  margin: 8px 6px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--line);
+  color: transparent;
+}
+:host(.rail:not(.no-tip)) .item:is(:hover, :focus-visible) > .label,
+:host(:not(.no-tip)) .toggle:is(:hover, :focus-visible) > .label {
+  left: calc(100% + 6px);
+  top: 50%;
+  z-index: 9;
+  width: auto;
+  height: auto;
+  padding: 4px 9px;
+  overflow: visible;
+  clip-path: none;
+  transform: translateY(-50%);
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--on-brand);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+@media (max-width: 860px) {
+  :host,
+  :host(.rail) {
+    position: static;
+    flex-basis: 100%;
+  }
+  .side {
+    min-height: 0;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  :host(.rail) .brand {
+    flex-direction: row;
+    border: 0;
+    padding: 0 4px 4px;
+  }
+  :host(.rail) .toggle {
+    margin-left: auto;
+  }
+  :host(.rail) nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  :host(.rail) h2 {
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+  }
+  :host(.rail) .item {
+    min-width: var(--control-height);
+  }
+  :host(.rail:not(.no-tip)) .item:is(:hover, :focus-visible) > .label {
+    left: 0;
+    top: calc(100% + 4px);
+    transform: none;
+  }
+  :host(:not(.no-tip)) .toggle:is(:hover, :focus-visible) > .label {
+    left: auto;
+    right: 0;
+    top: calc(100% + 4px);
+    transform: none;
+  }
+}

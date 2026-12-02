@@ -1,0 +1,213 @@
+<vms-steps [current]="2" />
+<div class="row between">
+  <h1 id="title" tabindex="-1">
+    {{ hasSuggestions() ? 'Check what we found in your resume' : 'Your details' }}
+  </h1>
+  @if (hasSuggestions()) {
+    <strong role="status">{{
+      open() ? open() + ' still to check' : 'All suggestions are checked'
+    }}</strong>
+  }
+</div>
+<p role="status" [class.note]="said()" [class.good]="said()">{{ said() }}</p>
+<vms-error-summary [message]="problem()" [errors]="summary()" />
+@if (view(); as v) {
+  <form (submit)="next($event)" novalidate>
+    <p class="small muted">Fields marked with * are mandatory.</p>
+    @for (section of sections(); track section.id) {
+      <section class="panel card" [attr.aria-labelledby]="'section-' + section.id">
+        <h2 [id]="'section-' + section.id">{{ section.label }}</h2>
+        @for (field of section.fields; track field.name) {
+          <div
+            class="line"
+            [attr.role]="field.kind === 'multi' ? 'group' : null"
+            [class.suggested]="field.state === 'suggested'"
+            [attr.aria-labelledby]="field.kind === 'multi' ? field.name + '-label' : null"
+          >
+            <div class="field">
+              @switch (field.kind) {
+                @case ('multi') {
+                  <span class="label" [id]="field.name + '-label'"
+                    >{{ label(field.name) }}{{ field.isRequired ? ' *' : '' }}</span
+                  >
+                  <details>
+                    <summary
+                      [id]="field.name"
+                      [attr.aria-describedby]="field.name + '-note ' + field.name + '-error'"
+                    >
+                      {{ names(field, shown(field)) || 'Choose' }}
+                      <span class="visually-hidden">: {{ label(field.name) }}</span>
+                    </summary>
+                    <div class="options">
+                      @for (option of field.options; track option.code) {
+                        <label class="pick">
+                          <input
+                            type="checkbox"
+                            [checked]="has(field, option.code)"
+                            (change)="toggle(field, option.code)"
+                          />{{ option.name }}</label
+                        >
+                      }
+                    </div>
+                  </details>
+                }
+                @case ('check') {
+                  <label class="pick" [for]="field.name">
+                    <input
+                      type="checkbox"
+                      [id]="field.name"
+                      [checked]="shown(field) === 'yes'"
+                      [attr.aria-required]="field.isRequired ? true : null"
+                      [attr.aria-describedby]="field.name + '-error'"
+                      [attr.aria-invalid]="errors()[field.name] ? true : null"
+                      (change)="check(field)"
+                    />{{ label(field.name) }}{{ field.isRequired ? ' *' : '' }}</label
+                  >
+                }
+                @default {
+                  <label [for]="field.name"
+                    >{{ label(field.name) }}{{ field.isRequired ? ' *' : '' }}</label
+                  >
+                  @if (field.kind === 'select') {
+                    <select
+                      [id]="field.name"
+                      [attr.aria-required]="field.isRequired ? true : null"
+                      [attr.aria-describedby]="field.name + '-note ' + field.name + '-error'"
+                      [attr.aria-invalid]="errors()[field.name] ? true : null"
+                      (change)="type(field, $event)"
+                    >
+                      <option value="" [selected]="!shown(field)">Choose</option>
+                      @for (option of field.options; track option.code) {
+                        <option [value]="option.code" [selected]="shown(field) === option.code">
+                          {{ option.name }}
+                        </option>
+                      }
+                    </select>
+                  } @else if (field.kind === 'long') {
+                    <textarea
+                      rows="2"
+                      [id]="field.name"
+                      [value]="shown(field)"
+                      [attr.maxlength]="field.maxLength"
+                      [attr.autocomplete]="fill(field)"
+                      [attr.aria-required]="field.isRequired ? true : null"
+                      [attr.aria-describedby]="field.name + '-note ' + field.name + '-error'"
+                      [attr.aria-invalid]="errors()[field.name] ? true : null"
+                      (input)="type(field, $event)"
+                    ></textarea>
+                  } @else {
+                    <input
+                      [type]="field.kind === 'date' ? 'date' : 'text'"
+                      [id]="field.name"
+                      [value]="shown(field)"
+                      [attr.maxlength]="field.kind === 'date' ? null : field.maxLength"
+                      [attr.autocomplete]="fill(field)"
+                      [attr.inputmode]="mode(field)"
+                      [attr.aria-required]="field.isRequired ? true : null"
+                      [attr.aria-describedby]="field.name + '-note ' + field.name + '-error'"
+                      [attr.aria-invalid]="errors()[field.name] ? true : null"
+                      (input)="type(field, $event)"
+                    />
+                  }
+                }
+              }
+              <span class="error" [id]="field.name + '-error'">{{ errors()[field.name] }}</span>
+            </div>
+            <div class="meta">
+              <span class="small" [id]="field.name + '-note'">
+                @if (state(field); as text) {
+                  <span
+                    class="tag"
+                    [class.warn]="field.state === 'suggested'"
+                    [class.good]="field.state === 'accepted'"
+                    >{{ text }}</span
+                  >
+                }
+                @if (field.suggestion; as s) {
+                  {{ s.evidence }}{{ s.isUnsure ? ', not sure, please check' : '' }}
+                }
+              </span>
+              @if (field.suggestion) {
+                <span class="row">
+                  <button class="btn" type="button" (click)="decide(field, shown(field))">
+                    {{ isEdited(field) ? 'Use my change' : 'Accept'
+                    }}<span class="visually-hidden">: {{ label(field.name) }}</span>
+                  </button>
+                  <button class="btn" type="button" (click)="decide(field, '')">
+                    Clear<span class="visually-hidden">: {{ label(field.name) }}</span>
+                  </button>
+                </span>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+    <section class="panel card" aria-labelledby="section-own">
+      <h2 id="section-own">Details only you enter</h2>
+      <p class="small muted">AI never fills these in.</p>
+      @if (v.tax; as tax) {
+        @for (name of taxFields; track name) {
+          <div class="field narrow">
+            <label [for]="name"
+              >{{ label(name) }}{{ name === 'pan' && tax.panRequired ? ' *' : '' }}</label
+            >
+            <input
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              [id]="name"
+              [value]="taxShown(name)"
+              [attr.inputmode]="name === 'aadhaar' ? 'numeric' : null"
+              [attr.aria-describedby]="name + '-note ' + name + '-error'"
+              [attr.aria-invalid]="errors()[name] ? true : null"
+              (input)="typeTax(name, $event)"
+            />
+            <span class="small muted" [id]="name + '-note'">
+              @if (taxSaved(name)) {
+                Saved: {{ taxSaved(name) }}. Type here only to change it.
+              }
+              @if (name === 'pan' && tax.panRequired) {
+                10 characters. The fourth is P for an individual.
+              }
+              @if (name === 'aadhaar') {
+                Only the last four digits are kept.
+              }
+            </span>
+            <span class="error" [id]="name + '-error'">{{ errors()[name] }}</span>
+            @if (taxSaved(name)) {
+              <div>
+                <button class="btn" type="button" (click)="clearTax(name)">
+                  Remove<span class="visually-hidden"> {{ label(name) }}</span>
+                </button>
+              </div>
+            }
+          </div>
+        }
+        <vms-picture-field
+          kind="pan-photo"
+          label="Picture of the PAN card (optional)"
+          note="Only HR and Finance can see it."
+          [name]="v.panPhoto"
+          (changed)="load()"
+        />
+      }
+      @if (v.kind !== 'company') {
+        <vms-picture-field
+          kind="photo"
+          label="Photo of you (optional)"
+          note="It has no effect on the decision."
+          [name]="v.photo"
+          (changed)="load()"
+        />
+      }
+    </section>
+    <div class="row">
+      <button class="btn primary" type="submit">
+        {{ v.shortForm ? 'Continue to the summary' : 'Continue to security questions' }}
+      </button>
+      <button class="btn" type="button" (click)="later()">Save and finish later</button>
+      <a class="btn" routerLink="/registration">Back to the resume</a>
+    </div>
+  </form>
+}

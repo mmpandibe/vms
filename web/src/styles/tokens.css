@@ -1,0 +1,31 @@
+/* Colours, sizes and spacing of the design approved on 30 November 2026. */
+:root {
+  --bg: #e4f3e7;
+  --bg-strong: #b5dfc1;
+  --ink: #14233a;
+  --muted: #42536a;
+  --brand: #16386b;
+  --brand-strong: #0d2750;
+  --on-brand: #ffffff;
+  --soft-green: #cdebd6;
+  --line: #cfe0d4;
+  --control: #64776f;
+  --surface: #ffffff;
+  --danger: #a31d2c;
+  --danger-bg: #fce4e4;
+  --done: #0f5132;
+  --done-bg: #cdebd6;
+  --ai: #6b4700;
+  --ai-bg: #fff1d0;
+  --info-bg: #dde6f5;
+  --text: 0.8125rem;
+  --text-small: 0.75rem;
+  --title: 1.125rem;
+  --control-height: 30px;
+  --radius: 10px;
+}
+@media (pointer: coarse) {
+  :root {
+    --control-height: 44px;
+  }
+}

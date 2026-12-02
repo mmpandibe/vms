@@ -1,0 +1,99 @@
+<h1>Account security</h1>
+<p role="status" class="said">{{ said() }}</p>
+<vms-error-summary [message]="problem()" />
+@if (overview(); as o) {
+  <section class="panel card" aria-labelledby="second">
+    <h2 id="second">Second sign-in step</h2>
+    @if (o.methods.length) {
+      <ul>
+        @for (m of o.methods; track m.id) {
+          <li class="row between">
+            <span
+              ><strong>{{ kinds[m.kind] }}</strong
+              ><span class="muted"> added {{ m.createdAt | date: 'dd-MMM-yyyy' }}</span></span
+            >
+            <button class="btn" type="button" (click)="remove(m.id)">
+              Remove {{ kinds[m.kind].toLowerCase()
+              }}<span class="visually-hidden"> added {{ m.createdAt | date: 'dd-MMM-yyyy' }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <div class="row between">
+        <span>{{ o.recoveryCodesLeft }} recovery codes left</span>
+        <button class="btn" type="button" (click)="renew()">Make new recovery codes</button>
+      </div>
+      @if (newCodes().length) {
+        <p class="note good">
+          Save these codes now: <code>{{ newCodes().join('  ') }}</code>
+        </p>
+      }
+    } @else {
+      <p>You have no second step yet. We recommend adding one.</p>
+    }
+    @for (n of [adding()]; track n) {
+      <vms-add-method (finished)="added()" />
+    }
+  </section>
+}
+<section class="panel card" aria-labelledby="password-title">
+  <h2 id="password-title">Password</h2>
+  <form (submit)="changePassword($event)" novalidate>
+    <vms-text-field
+      fieldId="old-password"
+      label="Current password"
+      type="password"
+      autocomplete="current-password"
+      [control]="old"
+      [error]="oldError()"
+    />
+    <vms-text-field
+      fieldId="new-password"
+      label="New password"
+      type="password"
+      autocomplete="new-password"
+      hint="At least 12 characters. A few unrelated words work well."
+      [control]="fresh"
+      [error]="freshError()"
+    />
+    <div><button class="btn primary" type="submit">Change password</button></div>
+  </form>
+</section>
+<section class="panel card" aria-labelledby="sessions-title">
+  <div class="row between">
+    <h2 id="sessions-title">Where you are signed in</h2>
+    <button class="btn" type="button" (click)="endOthers()">End all other sessions</button>
+  </div>
+  <div class="table" tabindex="0" role="region" aria-labelledby="sessions-title">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Started</th>
+          <th scope="col">Last used</th>
+          <th scope="col">IP address</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of sessions(); track s.id) {
+          <tr>
+            <th scope="row">{{ s.createdAt | date: 'dd-MMM-yyyy HH:mm' }}</th>
+            <td>{{ s.lastSeenAt | date: 'dd-MMM-yyyy HH:mm' }}</td>
+            <td>{{ s.ip ?? 'Not known' }}</td>
+            <td>
+              @if (s.isCurrent) {
+                This session
+              } @else {
+                <button class="btn" type="button" (click)="end(s.id)">
+                  End session<span class="visually-hidden">
+                    started {{ s.createdAt | date: 'dd-MMM-yyyy HH:mm' }}</span
+                  >
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

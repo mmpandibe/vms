@@ -1,0 +1,53 @@
+.shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 100vh;
+  padding: 8px;
+}
+.body {
+  flex: 999 1 min(100%, 600px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 4px 12px;
+}
+.search {
+  flex: 1 1 220px;
+}
+input {
+  width: 100%;
+  max-width: 460px;
+  min-height: var(--control-height);
+  border: 0;
+  border-bottom: 1px solid var(--control);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 1600px;
+  padding-bottom: 12px;
+}
+main:focus {
+  outline: none;
+}
+.who {
+  overflow-wrap: anywhere;
+}

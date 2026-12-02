@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Vms.Shared/Vms.Shared.csproj" />
+  </ItemGroup>
+</Project>

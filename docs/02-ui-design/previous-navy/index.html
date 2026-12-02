@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | VMS</title>
+<link rel="stylesheet" href="vms.css">
+</head>
+<body >
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1" class="auth">
+<div class="cols" style="gap:32px">
+<div class="b stackv"><strong style="font-size:1rem">VMS</strong><h1>Vendor Management System</h1>
+<p>Freelancers and vendor companies register, complete assignments and send invoices here. Staff review, allocate and pay.</p>
+<h2>New vendor?</h2><p>Create an account with your email. You can upload a resume to fill in the registration form.</p>
+<div><a class="btn" href="signup.html">Create a vendor account</a></div></div>
+<form class="b glass card" aria-labelledby="si"><h2 id="si">Sign in</h2>
+<div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div>
+<div class="f"><label for="pw">Password</label><input id="pw" type="password" aria-describedby="pw-h" autocomplete="current-password"><span class="small muted" id="pw-h">You can paste it or use a password manager.</span></div>
+<label class="pick"><input type="checkbox" id="showpw">Show password</label>
+<a class="btn p" href="vendor-home.html">Sign in as a vendor</a>
+<a class="btn" href="applications.html">Sign in as staff</a>
+<button type="button" class="btn" style="border-color:transparent;background:none;text-decoration:underline;color:var(--brand)">Reset my password</button>
+<p class="small muted">Staff also confirm with a passkey or a one-time code.</p></form>
+</div></main>
+<script src="vms.js"></script>
+</body>
+</html>

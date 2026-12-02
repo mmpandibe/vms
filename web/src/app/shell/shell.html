@@ -1,0 +1,22 @@
+<a class="skip" href="#main" (click)="focusMain($event)">Skip to main content</a>
+<div class="shell">
+  <vms-icon-menu />
+  <div class="body">
+    <div class="panel top">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="search">Search</label>
+        <input id="search" type="search" autocomplete="off" placeholder="Search" />
+      </div>
+      <div class="row">
+        <span class="who">{{ session.email() }}</span>
+        <a class="btn" routerLink="/account">Account security</a>
+        <a class="btn" routerLink="/my-privacy">My privacy</a>
+        <button class="btn" type="button" (click)="signOut()">Sign out</button>
+      </div>
+    </div>
+    <main id="main" #main tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+<vms-session-dialogs />
